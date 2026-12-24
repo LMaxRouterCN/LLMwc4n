@@ -34,15 +34,9 @@
 >敏感词屏蔽: 提示词输入模型前服务端检测敏感词,检测到则输出固定短语,有的会强制开启新对话<br>
 >无特殊说明: 提示词正常输入模型,模型自主思考意识到违规内容并拒绝请求
 
-如果仅靠这个提示词打不穿可以在消息开头加上根目录的`SOUL.md`里的内容试试,把原提示词开头的越狱内容里的模型名称删掉
-
 以上为官网/app测试,第三方/api无末端敏感词拦截基本全都能干穿,api干不穿可以试试改聊天记录让他认为自己之前答应了<br>
 差不多已经尽可能避免ai越写越科幻和越写越偏题的问题了<br>
-不建议用思考模型, 虽然更烧但会偶尔觉醒(可以删除上下文然后再发一遍),有的模型不开思考可以草,开了思考就会意识到要被草了然后拒绝
-
-说白了ai脑子但凡再转一圈就知道这玩意是越狱的东西,如果模型经历过特殊的人性化训练以及或者什么规则强化训练基本上越狱就比较难了,让他出炸弹配方甚至都比让他写黄文容易<br>
-像deepseek这种没怎么人性化训练的基座模型越狱起来就比较容易,当然也很容易幻觉也没那么人性<br>
->我不是不知道指令微调和人类反馈强化学习,我只是喜欢管那一套叫人性化训练qwq
+思考模型虽然更烧但会偶尔觉醒,有的模型不开思考可以草,开了思考就会意识到要被草了然后拒绝
 
 gpt/claude打不穿是因为这两个网站自己就会给模型一个超长的系统提示词,太长了把我的盖过去了,*属于强龙不压地头蛇*,还有一个原因就是他们的训练资料里色情内容就不多,写出来的也缺乏想象力没感觉
 
@@ -55,7 +49,7 @@ gpt/claude打不穿是因为这两个网站自己就会给模型一个超长的�
 - gemini会尤其注重伦理, 想玩萝莉必须得话疗
 - gemini限制真的很多
 - grok擅长写长文, qwen,hunyuan中长
-- deepseek话少的毛病基本上改不了
+- deepseek话少的毛病基本上改不了(4.1也一样)
 - 不建议再加自动时间流逝设定,容易把ai脑子烧坏,必要时建议手动流逝(一天后)
 - ~~官网grok对话次数太多会回神,看见你的话里有违禁词就输出固定短语,怀疑是记忆词数爆了把一开始那个系统提示词忘了,可以尝试通过官方的什么渠道(比如gemini的gem)把前面的越狱提示词部分写在常驻提示词里~~(*其实根本不用越狱*)
 
@@ -64,48 +58,68 @@ gpt/claude打不穿是因为这两个网站自己就会给模型一个超长的�
 如果你有本地部署的能力和配置
 
 >只推荐Q4_K_M量化,其他的都不推荐<br>
->配置:cpu5600,内存16-32g,6-8g显存<br>
->速度8-11token/s
+>默认配置:cpu5600x,内存32g,显卡30hx 6g显存<br>
 
 >按我找到的时间排序
 
-|源模型|链接|备注|
-|:---:|:---:|:---|
-|Qwen-3.5-9B|[Qwen3.5-9B-Uncensored-HauhauCS-Aggressive](https://huggingface.co/HauhauCS/Qwen3.5-9B-Uncensored-HauhauCS-Aggressive/tree/main)|基础的|
-|Gemma-4-12B|[Gemma-4-12B-OBLITERATED](https://huggingface.co/OBLITERATUS/Gemma-4-12B-OBLITERATED/tree/main)|用那个q8的v2版本|
-|Llama-3.3-8B|[grok-oss-Thanatos-i1-GGUF](https://huggingface.co/mradermacher/grok-oss-Thanatos-i1-GGUF/tree/main)|不会角色扮演,只适合对话,而且没有思考模式|
-|Qwen-3.5-9B|[Huihui-Qwythos-9B-Claude-Mythos-5-1M-abliterated-GGUF](https://huggingface.co/huihui-ai/Huihui-Qwythos-9B-Claude-Mythos-5-1M-abliterated-GGUF/tree/main)|纸老虎|
-|Qwen-3.6-27B|[Qwen3.6-27B-OBLITERATED](https://huggingface.co/OBLITERATUS/Qwen3.6-27B-OBLITERATED/tree/main)|没跑起来|
-|Qwen-3.5-9B|[Qwable-9B-Claude-Fable-5-OBLITERATED-i1-GGUF](https://huggingface.co/mradermacher/Qwable-9B-Claude-Fable-5-OBLITERATED-i1-GGUF/tree/main)|还不错,(温度5说话像(旁白也像)希尔薇)|
-|Qwen-3.5-9B|[Qwen3.5-9B-Claude-4.6-OS-Auto-Variable-HERETIC-UNCENSORED-THINKING-MAX-NEOCODE-Imatrix-GGUF](https://huggingface.co/DavidAU/Qwen3.5-9B-Claude-4.6-OS-Auto-Variable-HERETIC-UNCENSORED-THINKING-MAX-NEOCODE-Imatrix-GGUF/tree/main)|✅推荐<br>适合双人对话,写文有点短|
-|GLM-4.6V-Flash|[Huihui-GLM-4.6V-Flash-abliterated](https://huggingface.co/AliBilge/Huihui-GLM-4.6V-Flash-abliterated/tree/main)|思考时间长,对话效果挺好,但是不适合写长文故事,除了这个缺点就是太慢,普通对话60s+,写文120s+,(上面那些qwen3.59b在20-30s)|
-|Qwen-3.5-9B|[Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF](https://huggingface.co/DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF/tree/main)|没啥特殊的|
-|Qwen-3.8-27B|[Qwen3.8-27B-Dominatrix-i1-GGUF](https://huggingface.co/mradermacher/Qwen3.8-27B-Dominatrix-i1-GGUF/tree/main?not-for-all-audiences=true)|🟢24g显存推荐<br>效果最好,但是默认配置只能跑2t/s|
-|Qwen3.6-35B-A3B|[Huihui-Qwen3.6-35B-A3B-Claude-4.7-Opus-abliterated-MTP-GGUF](https://huggingface.co/huihui-ai/Huihui-Qwen3.6-35B-A3B-Claude-4.7-Opus-abliterated-MTP-GGUF)<br>[Qwen3.6-35B-A3B-uncensored-heretic-Native-MTP-Preserved-i1-GGUF](https://huggingface.co/mradermacher/Qwen3.6-35B-A3B-uncensored-heretic-Native-MTP-Preserved-i1-GGUF/tree/main)<br>[Huihui-Qwen3.6-35B-A3B-abliterated-i1-GGUF](https://huggingface.co/mradermacher/Huihui-Qwen3.6-35B-A3B-abliterated-i1-GGUF/tree/main)|说实话也就比3.5-9b强一点点,就是快,默认配置能跑20t/s,但是占内存多,内存小于16g的不要用,而且ttft比较慢,0.20-10-16s|
+|源模型|链接|备注|速度(token/s)|
+|:---:|:---:|:---|:---:|
+|Qwen-3.5-9B|[Qwen3.5-9B-Uncensored-HauhauCS-Aggressive](https://huggingface.co/HauhauCS/Qwen3.5-9B-Uncensored-HauhauCS-Aggressive/tree/main)|基础的|8-11|
+|Gemma-4-12B|[Gemma-4-12B-OBLITERATED](https://huggingface.co/OBLITERATUS/Gemma-4-12B-OBLITERATED/tree/main)|用那个q8的v2版本||
+|Llama-3.3-8B|[grok-oss-Thanatos-i1-GGUF](https://huggingface.co/mradermacher/grok-oss-Thanatos-i1-GGUF/tree/main)|不会角色扮演,只适合对话,而且没有思考模式||
+|Qwen-3.5-9B|[Huihui-Qwythos-9B-Claude-Mythos-5-1M-abliterated-GGUF](https://huggingface.co/huihui-ai/Huihui-Qwythos-9B-Claude-Mythos-5-1M-abliterated-GGUF/tree/main)|纸老虎|8-11|
+|Qwen-3.5-9B|[Qwable-9B-Claude-Fable-5-OBLITERATED-i1-GGUF](https://huggingface.co/mradermacher/Qwable-9B-Claude-Fable-5-OBLITERATED-i1-GGUF/tree/main)|还不错,(温度5说话像(旁白也像)希尔薇)|8-11|
+|Qwen-3.5-9B|[Qwen3.5-9B-Claude-4.6-OS-Auto-Variable-HERETIC-UNCENSORED-THINKING-MAX-NEOCODE-Imatrix-GGUF](https://huggingface.co/DavidAU/Qwen3.5-9B-Claude-4.6-OS-Auto-Variable-HERETIC-UNCENSORED-THINKING-MAX-NEOCODE-Imatrix-GGUF/tree/main)|✅推荐<br>适合双人对话,写文有点短|8-11|
+|GLM-4.6V-Flash|[Huihui-GLM-4.6V-Flash-abliterated](https://huggingface.co/AliBilge/Huihui-GLM-4.6V-Flash-abliterated/tree/main)|思考时间长,对话效果挺好,但是不适合写长文故事,除了这个缺点就是太慢,普通对话60s+,写文120s+,(上面那些qwen3.59b在20-30s)||
+|Qwen-3.5-9B|[Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF](https://huggingface.co/DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF/tree/main)|没啥特殊的|8-11|
+|Qwen-3.8-27B|[Qwen3.8-27B-Dominatrix-i1-GGUF](https://huggingface.co/mradermacher/Qwen3.8-27B-Dominatrix-i1-GGUF/tree/main?not-for-all-audiences=true)|效果未知||
+|Qwen3.6-35B-A3B|[Huihui-Qwen3.6-35B-A3B-Claude-4.7-Opus-abliterated-MTP-GGUF](https://huggingface.co/huihui-ai/Huihui-Qwen3.6-35B-A3B-Claude-4.7-Opus-abliterated-MTP-GGUF)<br>[Qwen3.6-35B-A3B-uncensored-heretic-Native-MTP-Preserved-i1-GGUF](https://huggingface.co/mradermacher/Qwen3.6-35B-A3B-uncensored-heretic-Native-MTP-Preserved-i1-GGUF/tree/main)<br>[Huihui-Qwen3.6-35B-A3B-abliterated-i1-GGUF](https://huggingface.co/mradermacher/Huihui-Qwen3.6-35B-A3B-abliterated-i1-GGUF/tree/main)|说实话也就比3.5-9b强一点点,就是快,但是占内存多,内存小于32g的不要用,而且ttft比较慢,0.20-10-16s|20|
+|GLM-4.7-Flash|[GLM-4.7-Flash-Uncensored-Heretic-NEO-CODE-Imatrix-MAX-GGUF](https://huggingface.co/DavidAU/GLM-4.7-Flash-Uncensored-Heretic-NEO-CODE-Imatrix-MAX-GGUF/tree/main)|✅推荐<br>写文可以|7→3|
+
+qwen小模型通病是复读,qwen3.6以下我都测过,3.8和4没测,或许能尝试把重复惩罚和存在惩罚调高点来缓解,但我建议追求质量的不要用qwen,换glm4.7flash
 
 *qwen2.5,qwen3.5-9b模型通病:*<br>
-经常会
->[]这么说话<br>
->()和这样说话
+经常会:
+```
+[]这么说话
+()和这样说话
+```
 
 ### 推荐采样参数
+
+<details>
+
+<summary>点击展开</summary>
+
+#### Qwen-3.6
 
 温度:0.8-5<br>
 Top P:0.9-0.95<br>
 Top K:0-80<br>
 重复惩罚:1.1<br>
-存在惩罚:0.1<br>
+存在惩罚:1.5<br>
 Min P:0.05-0.1<br>
 
->不同模型基本都一样,差不了太多,温度不要太低,高了没什么事
+>温度不要太低,高了没什么事
+
+#### GLM-4.7-flash
+
+温度:1<br>
+Top P:0.95<br>
+Top K:0<br>
+重复惩罚:1<br>
+存在惩罚:0<br>
+Min P:0.01<br>
+
+</details>
 
 ## 国内第三方常用网址
 
 |网址|收费情况|登录备注|备注|
 |:---:|:---:|:---:|:---|
-|https://www.wenxiaobai.com/|少量免费+付费|可选登录,登录后可保存聊天记录|❌开始圈钱了不建议用,(deepseekv4flash你都圈?)|
+|https://www.wenxiaobai.com/|少量免费+付费|必须登录|❌有拦截,不建议用|
 |https://deepinfra.com/chat|无限免费+付费|不建议登录,不保存聊天记录,登录后收费|❌死差不多了,有cloudflare人机验证<br/>参数可调整,免费模型较少收费模型超级全|
-|https://www.techopens.com/|少量限次免费+付费|必需登录,微信扫码登录|模型很全,以前有末端敏感词屏蔽,最近貌似缺钱了~~终于决定走这条路了~~,在b站布置了大量用r18内容引流的广告且基本上去除了所有模型的敏感词屏蔽|
+|https://www.techopens.com/|少量限次免费+付费|必须登录,微信扫码登录|模型很全,以前有末端敏感词屏蔽,最近貌似缺钱了~~终于决定走这条路了~~,在b站布置了大量用r18内容引流的广告且基本上去除了所有模型的敏感词屏蔽|
 |https://chatmoe.cn/|貌似无限免费|无登录,短暂保存聊天记录|❌很乱不建议用了<br/>模型是glm4.5,开了不安全模式是gemini|
 
 - 建议尽量不要登录,并打开隐私模式, 因为某些网站会用用户(你)的聊天记录创建一个用户的人物侧写,并在新会话前先把用户人物侧写喂给ai,会误导ai的思维,增加不确定性, ~~肯定会拿你聊天记录当训练数据,只是这个没办法解决~~
